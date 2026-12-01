@@ -35,4 +35,4 @@ bin/
 build/
 
 ### AoC ###
-**/input*.txt
+src/main/resources/day*.txt
