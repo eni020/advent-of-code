@@ -1,10 +1,12 @@
 package year2023
 
-import java.io.File
+import aoc.AocResult
 
-fun main() {
-  var partOneSumOfCalibrationValues = 0
-  var partTwoSumOfCalibrationValues = 0
+fun day1(input: List<String>): AocResult {
+  val result = AocResult()
+
+  var partOneSum = 0L
+  var partTwoSum = 0L
   val letterDigitMap: Map<String, Int> = mapOf(
     "one" to 1,
     "two" to 2,
@@ -17,7 +19,7 @@ fun main() {
     "nine" to 9
   )
 
-  File("year2023/day1.txt").forEachLine { line ->
+  input.forEach { line ->
     val firstDigits = getFirstDigits(line, letterDigitMap)
     val partOneFirstDigit: Int = firstDigits.first
     val partTwoFirstDigit: Int = firstDigits.second
@@ -25,12 +27,14 @@ fun main() {
     val partOneLastDigit: Int = lastDigits.first
     val partTwoLastDigit: Int = lastDigits.second
 
-    partOneSumOfCalibrationValues += partOneFirstDigit * 10 + partOneLastDigit
-    partTwoSumOfCalibrationValues += partTwoFirstDigit * 10 + partTwoLastDigit
+    partOneSum += partOneFirstDigit * 10 + partOneLastDigit
+    partTwoSum += partTwoFirstDigit * 10 + partTwoLastDigit
   }
 
-  println("Answer for Part One: $partOneSumOfCalibrationValues")
-  println("Answer for Part Two: $partTwoSumOfCalibrationValues")
+  result.partOne = partOneSum
+  result.partTwo = partTwoSum
+
+  return result
 }
 
 private fun getFirstDigits(line: String, letterDigitMap: Map<String, Int>): Pair<Int, Int> {

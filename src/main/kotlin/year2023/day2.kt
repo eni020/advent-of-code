@@ -1,12 +1,14 @@
 package year2023
 
-import java.io.File
+import aoc.AocResult
 
-fun main() {
-  var sumOfPossibleIdValues = 0
-  var sumOfMinCubes = 0
+fun day2(input: List<String>): AocResult {
+  val result = AocResult()
 
-  File("year2023/day2.txt").forEachLine { line ->
+  var sumOfPossibleIdValues = 0L
+  var sumOfMinCubes = 0L
+
+  input.forEach { line ->
     val lineParts = line.split(':')
     val id = lineParts[0].filter { it.isDigit() }.toInt()
     val rawSets = lineParts[1].split(';')
@@ -23,8 +25,10 @@ fun main() {
 
   }
 
-  println("Answer for Part One: $sumOfPossibleIdValues")
-  println("Answer for Part Two: $sumOfMinCubes")
+  result.partOne = sumOfPossibleIdValues
+  result.partTwo = sumOfMinCubes
+
+  return result
 }
 
 private class SetOfCubes(set: String) {
@@ -35,8 +39,8 @@ private class SetOfCubes(set: String) {
   init {
     val setElements = set.split(',')
     val map: MutableMap<String, Int> = mutableMapOf()
-    setElements.forEach{
-      map[it.filter { it -> it.isLetter() }] = it.filter { it -> it.isDigit() }.toInt()
+    setElements.forEach { element ->
+      map[element.filter { it.isLetter() }] = element.filter { it.isDigit() }.toInt()
     }
     red = if (map.containsKey("red")) map["red"]!! else 0
     green = if (map.containsKey("green")) map["green"]!! else 0

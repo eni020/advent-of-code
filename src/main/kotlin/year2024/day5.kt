@@ -1,15 +1,18 @@
 package year2024
 
-import java.io.File
+import aoc.AocResult
 import kotlin.math.ceil
 
-fun main() {
-    var resultPartOne = 0
-    var resultPartTwo = 0
+fun day5(input: List<String>): AocResult {
+    val result = AocResult()
+
+    var resultPartOne = 0L
+    var resultPartTwo = 0L
+
     var rule = true
     val rules: MutableList<Pair<Int, Int>> = mutableListOf()
 
-    File("src/main/resources/year2024/day5.txt").forEachLine { line ->
+    input.forEach { line ->
         if (rule) {
             rule = line.isNotEmpty()
             if (rule) rules.add(readRule(line))
@@ -25,8 +28,10 @@ fun main() {
         }
     }
 
-    println("Answer for Part One: $resultPartOne")
-    println("Answer for Part Two: $resultPartTwo")
+    result.partOne = resultPartOne
+    result.partTwo = resultPartTwo
+
+    return result
 }
 
 private fun readRule(line: String): Pair<Int, Int> {

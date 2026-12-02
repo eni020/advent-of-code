@@ -1,30 +1,25 @@
 package year2025
 
-import java.io.File
-import kotlin.time.measureTime
+import aoc.AocResult
 
-fun main() {
-    val timeTaken = measureTime {
-        var resultPartOne: Int
+fun day12(input: List<String>): AocResult {
+    val result = AocResult()
 
-        val inputLines = File("src/main/resources/year2025/day12.txt").readLines()
-        val lastEmptyLine = inputLines.indices.last { inputLines[it].isEmpty() }
+    val lastEmptyLine = input.indices.last { input[it].isEmpty() }
 
-        val regions = mutableListOf<Pair<Region, Map<Int, Int>>>()
-        for (lineIdx in lastEmptyLine + 1..inputLines.lastIndex) {
-            val line = inputLines[lineIdx]
-            val splitLine = line.split(": ")
-            val width = splitLine[0].substringBefore('x').toInt()
-            val length = splitLine[0].substringAfter('x').toInt()
-            val presentMap = splitLine[1].split(' ').withIndex().associate { it.index to it.value.toInt() }
-            regions.add(Pair(Region(width, length), presentMap))
-        }
-
-        resultPartOne = regions.count{ (region, presentMap) -> region.getArea() >= 9 * presentMap.values.sum()}
-
-        println("Answer for Part One: $resultPartOne")
+    val regions = mutableListOf<Pair<Region, Map<Int, Int>>>()
+    for (lineIdx in lastEmptyLine + 1..input.lastIndex) {
+        val line = input[lineIdx]
+        val splitLine = line.split(": ")
+        val width = splitLine[0].substringBefore('x').toInt()
+        val length = splitLine[0].substringAfter('x').toInt()
+        val presentMap = splitLine[1].split(' ').withIndex().associate { it.index to it.value.toInt() }
+        regions.add(Pair(Region(width, length), presentMap))
     }
-    println(timeTaken)
+
+    result.partOne = regions.count { (region, presentMap) -> region.getArea() >= 9 * presentMap.values.sum() }.toLong()
+
+    return result
 }
 
 data class Region(

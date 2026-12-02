@@ -1,21 +1,16 @@
 package year2026
 
-import java.io.File
-import kotlin.time.measureTime
+import aoc.AocResult
 
-fun main() {
-    val timeTaken = measureTime {
-        var resultPartOne: Long
-        var resultPartTwo: Long
+fun day1(input: List<String>): AocResult {
+    val result = AocResult()
 
-        val containers = File("src/main/resources/year2026/day1.txt").readLines().map { it.toLong() }
-        val orderedContainers =
-            containers.groupingBy { it }.eachCount().entries.sortedByDescending { (_, count) -> count }.map { it.key }
-        resultPartOne = orderedContainers.subList(0, 3).reduce { acc, num -> acc * num }
-        resultPartTwo = orderedContainers.subList(orderedContainers.size - 3, orderedContainers.size).reduce { acc, num -> acc * num }
+    val containers = input.map { it.toLong() }
+    val orderedContainers =
+        containers.groupingBy { it }.eachCount().entries.sortedByDescending { (_, count) -> count }.map { it.key }
 
-        println("Answer for Part One: $resultPartOne")
-        println("Answer for Part Two: $resultPartTwo")
-    }
-    println(timeTaken)
+    result.partOne = orderedContainers.take(3).reduce { acc, num -> acc * num }
+    result.partTwo = orderedContainers.takeLast(3).reduce { acc, num -> acc * num }
+
+    return result
 }

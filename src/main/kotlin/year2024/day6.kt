@@ -1,18 +1,19 @@
 package year2024
 
+import aoc.AocResult
 import common.Direction
 import common.Position
-import java.io.File
 
-fun main() {
+fun day6(input: List<String>): AocResult {
+    val result = AocResult()
+
     val obstructions: MutableList<Position> = mutableListOf()
     var guardStartPosition: Position? = null
-    val lines = File("src/main/resources/year2024/day6.txt").readLines()
-    val rownum = lines.size - 1
-    val maxColumn = lines[0].length - 1
-    for (row in lines.indices) {
-        for (column in lines[row].indices) {
-            val value = lines[row][column]
+    val rowNum = input.size - 1
+    val maxColumn = input[0].length - 1
+    for (row in input.indices) {
+        for (column in input[row].indices) {
+            val value = input[row][column]
             val actPosition = Position(row, column)
             if (value == '#') {
                 obstructions.add(actPosition)
@@ -24,9 +25,8 @@ fun main() {
     }
 
     val stepsWithDirection: MutableList<Pair<Position, Direction>> = mutableListOf(guardStartPosition!! to Direction.NORTH)
-    val maxPos = Position(rownum, maxColumn)
+    val maxPos = Position(rowNum, maxColumn)
     isGuardStuck(stepsWithDirection, maxPos, obstructions)
-    val resultPartOne = stepsWithDirection.map { it.first }.distinct().size
     val asd: MutableSet<Position> = mutableSetOf()
     stepsWithDirection.forEach { step ->
         if (step.first != stepsWithDirection.first().first) {
@@ -37,10 +37,11 @@ fun main() {
             }
         }
     }
-    val resultPartTwo = asd.size
 
-    println("Answer for Part One: $resultPartOne")
-    println("Answer for Part Two: $resultPartTwo")
+    result.partOne = stepsWithDirection.map { it.first }.distinct().size.toLong()
+    result.partTwo = asd.size.toLong()
+
+    return result
 }
 
 private fun isGuardStuck(

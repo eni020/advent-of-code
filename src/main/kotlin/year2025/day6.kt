@@ -1,59 +1,60 @@
 package year2025
 
-import java.io.File
-import kotlin.collections.reduce
-import kotlin.collections.sum
-import kotlin.time.measureTime
+import aoc.AocResult
 
-fun main() {
-    val timeTaken = measureTime {
-        var partOneSum: Long = 0
-        var partTwoSum: Long = 0
+fun day6(input: List<String>): AocResult {
+    val result = AocResult()
 
-        val problems = mutableListOf<MutableList<Long>>()
-        val inputLines = File("src/main/resources/year2025/day6.txt").readLines().toMutableList()
+    var partOneSum = 0L
+    var partTwoSum = 0L
 
-        for (line in inputLines) {
-            val elements = line.split(' ').map { it.trim() }.filter { it.isNotBlank() }
-            for (idx in elements.indices) {
-                problems.add(mutableListOf())
-                val element = elements[idx]
-                val num = element.toLongOrNull()
-                if (num != null) {
-                    problems[idx].add(num)
-                } else {
-                    partOneSum += handleOperation(problems[idx], element)
-                }
+    val problems = mutableListOf<MutableList<Long>>()
+    val inputLines = input.toMutableList()
+
+    for (line in inputLines) {
+        val elements = line.split(' ').map { it.trim() }.filter { it.isNotBlank() }
+        for (idx in elements.indices) {
+            problems.add(mutableListOf())
+            val element = elements[idx]
+            val num = element.toLongOrNull()
+            if (num != null) {
+                problems[idx].add(num)
+            } else {
+                partOneSum += handleOperation(problems[idx], element)
             }
         }
+    }
 
-        val operandLine = inputLines.last()
-        inputLines.remove(operandLine)
-        var previousPosition = -1
-        for (idx in operandLine.indices.reversed()) {
-            if (operandLine[idx] != ' ') {
-                val nums = mutableListOf<String>()
-                for (line in inputLines) {
-                    val endIdx = if (previousPosition == -1) line.length else previousPosition
-                    val linePart = line.substring(idx, endIdx)
-                    for (cIdx in linePart.indices) {
-                        val char = linePart[cIdx].toString().trim()
-                        if (nums.size <= cIdx) {
-                            nums.add(char)
-                        } else {
-                            nums[cIdx] += char
-                        }
+    val operandLine = inputLines.last()
+    inputLines.remove(operandLine)
+    var previousPosition = -1
+    for (idx in operandLine.indices.reversed()) {
+        if (operandLine[idx] != ' ') {
+            val nums = mutableListOf<String>()
+            inputLines.forEach { line ->
+                val endIdx = if (previousPosition == -1) line.length else previousPosition
+                val linePart = line.substring(idx, endIdx)
+                for (cIdx in linePart.indices) {
+                    val char = linePart[cIdx].toString().trim()
+                    if (nums.size <= cIdx) {
+                        nums.add(char)
+                    } else {
+                        nums[cIdx] += char
                     }
                 }
-                partTwoSum += handleOperation(nums.filter { it.isNotBlank() }.map { it.toLong() }, operandLine[idx].toString())
-                previousPosition = idx
             }
+            partTwoSum += handleOperation(
+                nums.filter { it.isNotBlank() }.map { it.toLong() },
+                operandLine[idx].toString()
+            )
+            previousPosition = idx
         }
-
-        println("Answer for Part One: $partOneSum")
-        println("Answer for Part Two: $partTwoSum")
     }
-    println(timeTaken)
+
+    result.partOne = partOneSum
+    result.partTwo = partTwoSum
+
+    return result
 }
 
 fun handleOperation(nums: List<Long>, operand: String): Long {

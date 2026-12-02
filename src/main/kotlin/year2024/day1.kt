@@ -1,13 +1,18 @@
 package year2024
 
-import java.io.File
+import aoc.AocResult
 import kotlin.math.abs
 
-fun main() {
+fun day1(input: List<String>): AocResult {
+  val result = AocResult()
+
+  var resultPartOne = 0L
+  var resultPartTwo = 0L
+
   var left: MutableList<Int> = mutableListOf()
   var right: MutableList<Int> = mutableListOf()
 
-  File("src/main/resources/year2024/day1.txt").forEachLine { line ->
+  input.forEach { line ->
     val l = line.split("   ")
     left.add(l[0].toInt())
     right.add(l[1].toInt())
@@ -16,17 +21,17 @@ fun main() {
   left = left.sorted().toMutableList()
   right = right.sorted().toMutableList()
 
-  var resultPartOne = 0
-  var resultPartTwo = 0
   val map: MutableMap<Int, Int> = mutableMapOf()
-  for (i in 0 until left.size) {
-    resultPartOne += abs(left[i]-right[i])
-    if (!map.containsKey(left[i])) {
-      map[left[i]] = right.filter { it == left[i] }.size
+  for ((i, element) in left.withIndex()) {
+    resultPartOne += abs(element -right[i])
+    if (!map.containsKey(element)) {
+      map[element] = right.filter { it == element }.size
     }
-    resultPartTwo += left[i] * map[left[i]]!!
+    resultPartTwo += element * map[element]!!
   }
 
-  println("Answer for Part One: $resultPartOne")
-  println("Answer for Part Two: $resultPartTwo")
+  result.partOne = resultPartOne
+  result.partTwo = resultPartTwo
+
+  return result
 }

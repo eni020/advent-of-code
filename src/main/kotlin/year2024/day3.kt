@@ -1,34 +1,39 @@
 package year2024
 
-import java.io.File
+import aoc.AocResult
 
 private const val REGEX = "mul\\((\\d+),(\\d+)\\)"
 
-fun main() {
+fun day3(input: List<String>): AocResult {
+  val result = AocResult()
+
+  var resultPartOne = 0L
+  var resultPartTwo = 0L
+
   val regex = Regex(REGEX)
 
   var enabled = true
-  var resultPartOne = 0
-  var resultPartTwo = 0
-  File("src/main/resources/year2024/day3.txt").forEachLine { line ->
+  input.forEach { line ->
     resultPartOne += matchMul(line, regex)
-    line.split("do()").forEachIndexed { index, splittedLine ->
+    line.split("do()").forEachIndexed { index, splitLine ->
       if (index > 0) {
         enabled = true
       }
       if (enabled) {
-        val (enabledLine, _) = splittedLine.split("don't()", limit = 2)
+        val (enabledLine, _) = splitLine.split("don't()", limit = 2)
         resultPartTwo += matchMul(enabledLine, regex)
-        if (splittedLine.contains("don't()")) {
+        if (splitLine.contains("don't()")) {
           enabled = false
         }
       }
     }
   }
+  result.partOne = resultPartOne
+  result.partTwo = resultPartTwo
 
-  println("Answer for Part One: $resultPartOne")
-  println("Answer for Part Two: $resultPartTwo")
+  return result
 }
+
 
 fun matchMul (line: String, regex: Regex): Int {
   var res = 0

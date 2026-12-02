@@ -1,50 +1,50 @@
 package year2025
 
+import aoc.AocResult
 import common.Position
-import java.io.File
 import kotlin.math.max
 import kotlin.math.min
-import kotlin.time.measureTime
 
-fun main() {
-    val timeTaken = measureTime {
-        val redTiles = File("src/main/resources/year2025/day9.txt").readLines()
-            .map { line ->
-                val splitLine = line.split(",").map { it.toInt() }
-                Position(splitLine[1], splitLine[0])
-            }
+fun day9(input: List<String>): AocResult {
+    val result = AocResult()
 
-        val horizontalLines = mutableSetOf<HorizontalLine>()
-        val verticalLines = mutableSetOf<VerticalLine>()
-        val rectangles = mutableListOf<Rectangle>()
-        for (tile1Idx in redTiles.indices) {
-            val tile1 = redTiles[tile1Idx]
-            for (tile2Idx in tile1Idx + 1..redTiles.lastIndex) {
-                val tile2 = redTiles[tile2Idx]
-                if (tile1.hasSameRowWith(tile2)) {
-                    horizontalLines.add(HorizontalLine(tile1, tile2))
-                }
-                if (tile1.hasSameColumnWith(tile2)) {
-                    verticalLines.add(VerticalLine(tile1, tile2))
-                }
-                rectangles.add(createRectangle(tile1, tile2))
-            }
+    val redTiles = input
+        .map { line ->
+            val splitLine = line.split(",").map { it.toInt() }
+            Position(splitLine[1], splitLine[0])
         }
 
-        var part2MaxArea: Long = 0
-        rectangles.sortByDescending { it.area }
-        for (rectangle in rectangles) {
-            val outside = isOutside(rectangle, horizontalLines, verticalLines)
-            if (!outside) {
-                part2MaxArea = rectangle.area
-                break
+    val horizontalLines = mutableSetOf<HorizontalLine>()
+    val verticalLines = mutableSetOf<VerticalLine>()
+    val rectangles = mutableListOf<Rectangle>()
+    for (tile1Idx in redTiles.indices) {
+        val tile1 = redTiles[tile1Idx]
+        for (tile2Idx in tile1Idx + 1..redTiles.lastIndex) {
+            val tile2 = redTiles[tile2Idx]
+            if (tile1.hasSameRowWith(tile2)) {
+                horizontalLines.add(HorizontalLine(tile1, tile2))
             }
+            if (tile1.hasSameColumnWith(tile2)) {
+                verticalLines.add(VerticalLine(tile1, tile2))
+            }
+            rectangles.add(createRectangle(tile1, tile2))
         }
-
-        println("Answer for Part One: ${rectangles.maxOf { it.area }}")
-        println("Answer for Part Two: $part2MaxArea")
     }
-    println(timeTaken)
+
+    var part2MaxArea = 0L
+    rectangles.sortByDescending { it.area }
+    for (rectangle in rectangles) {
+        val outside = isOutside(rectangle, horizontalLines, verticalLines)
+        if (!outside) {
+            part2MaxArea = rectangle.area
+            break
+        }
+    }
+
+    result.partOne = rectangles.maxOf { it.area }
+    result.partTwo = part2MaxArea
+
+    return result
 }
 
 fun createRectangle(tile1: Position, tile2: Position): Rectangle {
@@ -69,7 +69,7 @@ private fun isOutside(
     val topCoveredRanges = mutableSetOf<Int>()
     val bottomCoveredRanges = mutableSetOf<Int>()
     for (horizontalLine in horizontalLines) {
-        if (rectangle.getVerticalSides().any { isIntersected( horizontalLine, it) }) {
+        if (rectangle.getVerticalSides().any { isIntersected(horizontalLine, it) }) {
             return true
         }
         if (horizontalLine.row <= rectangle.topSide.row) {
@@ -90,7 +90,7 @@ private fun isOutside(
     val leftCoveredRanges = mutableSetOf<Int>()
     val rightCoveredRanges = mutableSetOf<Int>()
     for (verticalLine in verticalLines) {
-        if (rectangle.getHorizontalSides().any { isIntersected( it, verticalLine) }) {
+        if (rectangle.getHorizontalSides().any { isIntersected(it, verticalLine) }) {
             return true
         }
         if (verticalLine.column <= rectangle.leftSide.column) {
@@ -111,11 +111,13 @@ private fun isOutside(
 }
 
 fun isIntersected(horizontalLine: HorizontalLine, verticalLine: VerticalLine): Boolean {
-    return verticalLine.column in horizontalLine.range && verticalLine.getEndpoints().none { it.row == horizontalLine.row }
-            && horizontalLine.row in verticalLine.range && horizontalLine.getEndpoints().none { it.column == verticalLine.column }
+    return verticalLine.column in horizontalLine.range && verticalLine.getEndpoints()
+        .none { it.row == horizontalLine.row }
+            && horizontalLine.row in verticalLine.range && horizontalLine.getEndpoints()
+        .none { it.column == verticalLine.column }
 }
 
-data class Rectangle (
+data class Rectangle(
     val topSide: HorizontalLine,
     val bottomSide: HorizontalLine,
     val leftSide: VerticalLine,
@@ -127,11 +129,11 @@ data class Rectangle (
     fun getVerticalSides() = listOf(leftSide, rightSide)
 }
 
-data class HorizontalLine (
+data class HorizontalLine(
     val row: Int,
     val range: IntRange
 ) {
-    constructor(tile1: Position, tile2: Position):
+    constructor(tile1: Position, tile2: Position) :
             this(tile1.row, min(tile1.column, tile2.column)..max(tile1.column, tile2.column))
 
     fun getEndpoints(): List<Position> {
@@ -139,14 +141,14 @@ data class HorizontalLine (
     }
 }
 
-data class VerticalLine (
+data class VerticalLine(
     val column: Int,
     val range: IntRange
 ) {
-    constructor(tile1: Position, tile2: Position):
+    constructor(tile1: Position, tile2: Position) :
             this(tile1.column, min(tile1.row, tile2.row)..max(tile1.row, tile2.row))
 
     fun getEndpoints(): List<Position> {
-        return listOf(Position( range.first, column), Position( range.last, column))
+        return listOf(Position(range.first, column), Position(range.last, column))
     }
 }

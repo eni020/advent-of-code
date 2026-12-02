@@ -1,20 +1,23 @@
 package year2024
 
+import aoc.AocResult
 import common.Direction
 import common.Position
-import java.io.File
 
-fun main() {
-    var resultPartOne = 0
-    var resultPartTwo = 0
-    var rownum = 0
+fun day4(input: List<String>): AocResult {
+    val result = AocResult()
+
+    var resultPartOne = 0L
+    var resultPartTwo = 0L
+
+    var rowNum = 0
     val wordSearches: MutableList<WordSearch> = mutableListOf()
     val startLetters: MutableList<WordSearchElement> = mutableListOf()
     val xWordSearches: MutableList<MutableList<WordSearchElement>> = mutableListOf()
-    File("src/main/resources/year2024/day4.txt").forEachLine { line ->
+    input.forEach { line ->
         for (column in line.indices) {
             val letter = XmasLetter.valueOf(line[column].toString())
-            val position = Position(rownum, column)
+            val position = Position(rowNum, column)
             handleWordSearchesWithDirection(wordSearches, letter, position)
             handleUndirectedWordSearches(letter, position, startLetters, wordSearches)
 
@@ -25,17 +28,20 @@ fun main() {
         val fullWords = wordSearches.filter { it.letter.isStartOrEnd() }
         resultPartOne += fullWords.size
         wordSearches.removeAll(fullWords)
-        wordSearches.removeIf { w -> w.position.row < rownum || w.direction == Direction.EAST }
-        startLetters.removeIf { w -> w.position.row < rownum }
+        wordSearches.removeIf { w -> w.position.row < rowNum || w.direction == Direction.EAST }
+        startLetters.removeIf { w -> w.position.row < rowNum }
 
         val fullXWords = xWordSearches.filter { x -> x.size == 5 }
         resultPartTwo += fullXWords.size
         xWordSearches.removeAll(fullXWords)
         xWordSearches.removeIf { x -> x.size == 1 || x.size == 4 }
-        rownum++
+        rowNum++
     }
-    println("Answer for Part One: $resultPartOne")
-    println("Answer for Part Two: $resultPartTwo")
+
+    result.partOne = resultPartOne
+    result.partTwo = resultPartTwo
+
+    return result
 }
 
 private fun handleUndirectedWordSearches(

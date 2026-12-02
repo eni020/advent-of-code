@@ -1,27 +1,31 @@
 package year2023
 
-import java.io.File
+import aoc.AocResult
 
-fun main() {
-  var partOneWaysToWin = 1
+fun day6(input: List<String>): AocResult {
+  val result = AocResult()
 
-  val inputLines = File("year2023/day6.txt").readLines()
-  val partOneNumbers = inputLines.map { it.split(' ').filter { e -> e.toIntOrNull() != null }.map { it -> it.toLong() } }
-  for (idx in 0..<partOneNumbers[0].size) {
+  val partOneNumbers = input.map { line -> line.split(' ').filter { e -> e.toIntOrNull() != null }.map { it.toLong() } }
+  var partOneWaysToWin = 1L
+  for (idx in partOneNumbers[0].indices) {
     partOneWaysToWin *= getWaysToWin(partOneNumbers[0][idx], partOneNumbers[1][idx])
   }
-  val partTwoNumbers = inputLines.map { line -> line.filter { it.isDigit() }.toLong() }
+
+  val partTwoNumbers = input.map { line -> line.filter { it.isDigit() }.toLong() }
   val partTwoWaysToWin = getWaysToWin(partTwoNumbers[0], partTwoNumbers[1])
 
-  println("Answer for Part One: $partOneWaysToWin")
-  println("Answer for Part Two: $partTwoWaysToWin")
+  result.partOne = partOneWaysToWin
+  result.partTwo = partTwoWaysToWin
+
+  return result
 }
+
 
 private fun getWaysToWin(
   time: Long,
   distance: Long
-): Int {
-  var res = 0
+): Long {
+  var res = 0L
   var hold = time/2
 
   while (hold <= time && hold * (time - hold) > distance) {

@@ -1,39 +1,37 @@
 package year2025
 
+import aoc.AocResult
 import common.DecimalToBaseNConverterUtil
-import java.io.File
-import kotlin.collections.all
-import kotlin.time.measureTime
 
-fun main() {
-    val timeTaken = measureTime {
-        var resultPartOne = 0
-        var resultPartTwo = 0
+fun day10(input: List<String>): AocResult {
+    val result = AocResult()
 
-        File("src/main/resources/year2025/day10.txt").readLines().forEach { line ->
-            val buttons = mutableListOf<Set<Int>>()
-            val indicatorLights = mutableListOf<Int>()
-            val joltageRequirements = mutableListOf<Int>()
-            parseInput(line, buttons, indicatorLights, joltageRequirements)
+    var resultPartOne = 0L
+    var resultPartTwo = 0L
 
-            val configs = mutableMapOf<List<Int>, Int>()
-            for (configStr in DecimalToBaseNConverterUtil.getBaseNRange(2, buttons.size, 1)) {
-                val flattenConfig = configStr.indices.filter { configStr[it] == '1' }.map { buttons[it] }.toSet().flatten()
-                val countList = (0..<indicatorLights.size).map { idx -> flattenConfig.count { it == idx }}
-                configs.putIfAbsent(countList, configStr.count { it == '1' })
-            }
-            val cache = mutableMapOf<List<Int>, MutableSet<Triple<List<Int>, Int, Int>>>()
-            process(joltageRequirements, configs, cache)
-            updateCache(cache)
-            resultPartOne += configs.filterKeys { k -> k.map { it % 2 } == indicatorLights }.minOf { it.value }
-            resultPartTwo += getCount(cache, joltageRequirements).min()
+    input.forEach { line ->
+        val buttons = mutableListOf<Set<Int>>()
+        val indicatorLights = mutableListOf<Int>()
+        val joltageRequirements = mutableListOf<Int>()
+        parseInput(line, buttons, indicatorLights, joltageRequirements)
+
+        val configs = mutableMapOf<List<Int>, Int>()
+        for (configStr in DecimalToBaseNConverterUtil.getBaseNRange(2, buttons.size, 1)) {
+            val flattenConfig = configStr.indices.filter { configStr[it] == '1' }.map { buttons[it] }.toSet().flatten()
+            val countList = indicatorLights.indices.map { idx -> flattenConfig.count { it == idx } }
+            configs.putIfAbsent(countList, configStr.count { it == '1' })
         }
-
-
-        println("Answer for Part One: $resultPartOne")
-        println("Answer for Part Two: $resultPartTwo")
+        val cache = mutableMapOf<List<Int>, MutableSet<Triple<List<Int>, Int, Int>>>()
+        process(joltageRequirements, configs, cache)
+        updateCache(cache)
+        resultPartOne += configs.filterKeys { k -> k.map { it % 2 } == indicatorLights }.minOf { it.value }
+        resultPartTwo += getCount(cache, joltageRequirements).min()
     }
-    println(timeTaken)
+
+    result.partOne = resultPartOne
+    result.partTwo = resultPartTwo
+
+    return result
 }
 
 private fun process(
@@ -120,7 +118,8 @@ private fun updateCache(
     for ((key, value) in cache) {
         value.removeIf { it.first == key }
     }
-    var toRemove = cache.values.map { v -> v.map { it.first } }.flatten().filter { list -> !list.all { it == 0 } && !cache.containsKey(list) }.toSet()
+    var toRemove = cache.values.flatMap { v -> v.map { it.first } }
+        .filter { list -> !list.all { it == 0 } && !cache.containsKey(list) }.toSet()
     while (toRemove.isNotEmpty()) {
         val nextToRemove = mutableSetOf<List<Int>>()
         for (key in toRemove) {

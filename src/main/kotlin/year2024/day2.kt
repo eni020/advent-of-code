@@ -1,11 +1,14 @@
 package year2024
 
-import java.io.File
+import aoc.AocResult
 
-fun main() {
-  var resultPartOne = 0
-  var resultPartTwo = 0
-  File("src/main/resources/year2024/day2.txt").forEachLine { line ->
+fun day2(input: List<String>): AocResult {
+  val result = AocResult()
+
+  var resultPartOne = 0L
+  var resultPartTwo = 0L
+
+  input.forEach { line ->
     var levels: List<Int> = line.split(" ").map { it.toInt() }
 
     if (levels[0] > levels[1]) {
@@ -19,8 +22,12 @@ fun main() {
       resultPartTwo++
     }
   }
-  println("Answer for Part One: $resultPartOne")
-  println("Answer for Part Two: $resultPartTwo")
+
+
+  result.partOne = resultPartOne
+  result.partTwo = resultPartTwo
+
+  return result
 }
 
 private fun isReportSafe(levels: List<Int>): Boolean {
@@ -49,4 +56,4 @@ private fun isToleratedReportSafe(levels: List<Int>): Boolean {
   return true
 }
 
-private fun isDiffUnsafe(diff: Int) = diff < 1 || diff > 3
+private fun isDiffUnsafe(diff: Int) = diff !in 1..3

@@ -1,24 +1,23 @@
 package year2025
 
-import java.io.File
+import aoc.AocResult
 import kotlin.math.max
-import kotlin.time.measureTime
 
-fun main() {
-    val timeTaken = measureTime {
-        var partOneSum: Long = 0
-        var partTwoSum: Long = 0
+fun day3(input: List<String>): AocResult {
+    val result = AocResult()
 
-        val inputLines = File("src/main/resources/year2025/day3.txt").readLines()
-        for (line in inputLines) {
-            partOneSum += getLargestJoltage(line, 2)
-            partTwoSum += getLargestJoltage(line, 12)
-        }
+    var partOneSum = 0L
+    var partTwoSum = 0L
 
-        println("Answer for Part One: $partOneSum")
-        println("Answer for Part Two: $partTwoSum")
+    input.forEach { line ->
+        partOneSum += getLargestJoltage(line, 2)
+        partTwoSum += getLargestJoltage(line, 12)
     }
-    println(timeTaken)
+
+    result.partOne = partOneSum
+    result.partTwo = partTwoSum
+
+    return result
 }
 
 private fun getLargestJoltage(line: String, joltageLength: Int): Long {

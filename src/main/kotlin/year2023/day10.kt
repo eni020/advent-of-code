@@ -1,23 +1,25 @@
 package year2023
 
-import java.io.File
+import aoc.AocResult
 
-fun main() {
+fun day10(input: List<String>): AocResult {
+  val result = AocResult()
+
   val mapOfTiles = mapOf(
-    '|' to Direction(true, true,false, false),
-    '-' to Direction(false, false, true, true),
-    'L' to Direction(true, false, false, true),
-    'J' to Direction(true, false, true, false),
-    '7' to Direction(false, true, true, false),
-    'F' to Direction(false, true, false, true),
-    '.' to Direction(false, false, false, false),
-    'S' to Direction(true, true, true, true)
+    '|' to Direction(up = true, down = true, left = false, right = false),
+    '-' to Direction(up = false, down = false, left = true, right = true),
+    'L' to Direction(up = true, down = false, left = false, right = true),
+    'J' to Direction(up = true, down = false, left = true, right = false),
+    '7' to Direction(up = false, down = true, left = true, right = false),
+    'F' to Direction(up = false, down = true, left = false, right = true),
+    '.' to Direction(up = false, down = false, left = false, right = false),
+    'S' to Direction(up = true, down = true, left = true, right = true)
   )
 
   val tiles: MutableList<MutableList<Direction>> = mutableListOf()
   var sRow = 0
   var sColumn = 0
-  File("year2023/day10.txt").forEachLine { line ->
+  input.forEach { line ->
     val actualRow: MutableList<Direction> = mutableListOf()
     line.indices.forEach { idx ->
       val tile = line[idx]
@@ -29,9 +31,9 @@ fun main() {
     }
     tiles.add(actualRow)
   }
-  
+
   val visitedTiles: MutableList<Pair<Int, Int>> = mutableListOf()
-  
+
   var tile = Pair(sRow, sColumn)
   var step = 0
   while (step == 0 || !visitedTiles.contains(tile)) {
@@ -39,22 +41,22 @@ fun main() {
     visitedTiles.add(tile)
     tile = getNextTile(tiles, tile, visitedTiles)
   }
-  val partOneRes = step/2
 
   val newS = getNewS(tiles, visitedTiles)
   tiles[sRow][sColumn] = mapOfTiles[newS]!!
 
-  val partTwoSum = getPartTwoSum(visitedTiles, tiles)
+  result.partOne = step / 2L
+  result.partTwo = getPartTwoSum(visitedTiles, tiles)
 
-  println("Answer for Part One: $partOneRes")
-  println("Answer for Part Two: $partTwoSum")
+  return result
 }
+
 
 private fun getPartTwoSum(
   visitedTiles: List<Pair<Int, Int>>,
   tiles: List<List<Direction>>
-): Int {
-  var partTwoSum = 0
+): Long {
+  var partTwoSum = 0L
   visitedTiles.sortedWith(compareBy({ it.first }, { it.second }))
   tiles.indices.forEach { row ->
     tiles[row].indices.forEach { column ->

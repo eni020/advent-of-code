@@ -1,13 +1,16 @@
 package year2023
 
-import java.io.File
+import aoc.AocResult
 import kotlin.math.pow
 
-fun main() {
-  var sumOfPoints = 0
+fun day4(input: List<String>): AocResult {
+  val result = AocResult()
+
+  var sumOfPoints = 0L
+
   val winningCountByScratchcards: MutableMap<Int, Int> = mutableMapOf()
   val instancesByScratchcards: MutableMap<Int, Int> = mutableMapOf()
-  File("year2023/day4.txt").forEachLine { line ->
+  input.forEach { line ->
     val lineParts = line.split(':')
     val id = lineParts[0].filter { it.isDigit() }.toInt()
     val numbers = lineParts[1].split('|').map { nums -> nums.split(' ').filter { it != "" }.map { it.toInt() } }
@@ -29,8 +32,8 @@ fun main() {
     }
   }
 
-  val countOfScratchcards = instancesByScratchcards.values.sumOf { it }
+  result.partOne = sumOfPoints
+  result.partTwo = instancesByScratchcards.values.sumOf { it }.toLong()
 
-  println("Answer for Part One: $sumOfPoints")
-  println("Answer for Part Two: $countOfScratchcards")
+  return result
 }

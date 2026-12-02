@@ -1,15 +1,18 @@
 package year2023
 
-import java.io.File
+import aoc.AocResult
 
-fun main() {
+fun day3(input: List<String>): AocResult {
+  val result = AocResult()
+
+  var sumOfGearRatios = 0L
+
   val adjacentNumbers: MutableSet<Number> = mutableSetOf()
-  var sumOfGearRatios = 0
   var previousNumbers: List<Number> = emptyList()
   var previousSymbols: List<Symbol> = emptyList()
   var previousGears: Map<Symbol, MutableSet<Number>> = mutableMapOf()
   var rowNum = 0
-  File("year2023/day3.txt").forEachLine { line ->
+  input.forEach { line ->
     val actualNumbers: MutableList<Number> = mutableListOf()
     val actualSymbols: MutableList<Symbol> = mutableListOf()
     val actualGears: MutableMap<Symbol, MutableSet<Number>> = mutableMapOf()
@@ -29,7 +32,7 @@ fun main() {
         }
       }
     }
-    
+
     sumOfGearRatios += previousGears.values.filter { it.size > 1 }.sumOf { it.map { v -> v.value }.reduce(Int::times) }
     previousNumbers = actualNumbers
     previousSymbols = actualSymbols
@@ -37,10 +40,11 @@ fun main() {
 
     rowNum += 1
   }
-  val sumOfNumbers = adjacentNumbers.sumOf { it.value }
 
-  println("Answer for Part One: $sumOfNumbers")
-  println("Answer for Part Two: $sumOfGearRatios")
+  result.partOne = adjacentNumbers.sumOf<Number> { it.value }.toLong()
+  result.partTwo = sumOfGearRatios
+
+  return result
 }
 
 private fun collectNumbersAndSymbols(
@@ -75,8 +79,6 @@ private fun collectNumbersAndSymbols(
 private fun isAdjacent(s: Symbol, n: Number) = ((s.row <= n.row + 1 && s.row >= n.row - 1)
     && (s.column >= n.columnStart - 1 && s.column <= n.columnEnd + 1))
 
-private class Number(val row: Int, val columnStart: Int, val columnEnd: Int, val value: Int) {
-}
+private class Number(val row: Int, val columnStart: Int, val columnEnd: Int, val value: Int)
 
-private class Symbol(val row: Int, val column: Int) {
-}
+private class Symbol(val row: Int, val column: Int)

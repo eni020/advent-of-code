@@ -1,21 +1,23 @@
 package year2023
 
-import java.io.File
+import aoc.AocResult
 
-fun main() {
+fun day8(input: List<String>): AocResult {
+  val result = AocResult()
+
+  var partOneSteps = 0L
+
   val map: MutableMap<String, Pair<String, String>> = mutableMapOf()
 
-  val inputLines = File("year2023/day8.txt").readLines()
-  val instructions = inputLines[0]
+  val instructions = input[0]
 
-  (inputLines.drop(2)).forEach { line ->
+  (input.drop(2)).forEach { line ->
     val lineElements = line.split(' ').map { it.filter { char -> char.isLetter() || char.isDigit() } }.filter { it != "" }
     map[lineElements[0]] = Pair(lineElements[1], lineElements[2])
   }
 
   var key = "AAA"
   var instrIdx = 0
-  var partOneSteps = 0
   while (key != "ZZZ") {
     key = if (instructions[instrIdx] == 'L') map[key]!!.first else map[key]!!.second
     partOneSteps += 1
@@ -46,10 +48,11 @@ fun main() {
     }
     keys = newKeys
   }
-  val partTwoResult = findLCMOfListOfNumbers(steps)
 
-  println("Answer for Part One: $partOneSteps")
-  println("Answer for Part Two: $partTwoResult")
+  result.partOne = partOneSteps
+  result.partTwo = findLCMOfListOfNumbers(steps)
+
+  return result
 }
 
 fun findLCMOfListOfNumbers(numbers: List<Long>): Long {

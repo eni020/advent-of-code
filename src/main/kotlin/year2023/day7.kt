@@ -1,14 +1,16 @@
 package year2023
 
-import java.io.File
+import aoc.AocResult
 
-fun main() {
+fun day7(input: List<String>): AocResult {
+  val result = AocResult()
+
   val partOneStrengthOrder = "23456789TJQKA"
   val partTwoStrengthOrder = "J23456789TQKA"
   val partOneCardsByTypes: Map<Int, MutableMap<String, Int>> = initMap()
   val partTwoCardsByTypes: Map<Int, MutableMap<String, Int>> = initMap()
 
-  File("year2023/day7.txt").forEachLine { line ->
+  input.forEach { line ->
     val lineElements = line.split(' ')
     val card = lineElements[0]
     val bid = lineElements[1].toInt()
@@ -20,19 +22,18 @@ fun main() {
     val partTwoMapId = getMapId(partTwoCardCounts)
     partTwoCardsByTypes[partTwoMapId]!![card] = bid
   }
-  val partOneTotalWinnings = getTotalWinnings(partOneCardsByTypes, partOneStrengthOrder)
-  val partTwoTotalWinnings = getTotalWinnings(partTwoCardsByTypes, partTwoStrengthOrder)
+  result.partOne = getTotalWinnings(partOneCardsByTypes, partOneStrengthOrder)
+  result.partTwo = getTotalWinnings(partTwoCardsByTypes, partTwoStrengthOrder)
 
-  println("Answer for Part One: $partOneTotalWinnings")
-  println("Answer for Part Two: $partTwoTotalWinnings")
+  return result
 }
 
-private fun getTotalWinnings(cardsByTypes: Map<Int, MutableMap<String, Int>>, strengthOrder: String): Int {
+
+private fun getTotalWinnings(cardsByTypes: Map<Int, MutableMap<String, Int>>, strengthOrder: String): Long {
   val bidsInOrder = cardsByTypes.map { (_, cards) ->
     cards.toSortedMap { x, y -> compare(x, y, strengthOrder) }.map { it.value }
   }.flatten()
-  val totalWinnings = bidsInOrder.sumOf { it * (bidsInOrder.indexOf(it) + 1) }
-  return totalWinnings
+  return bidsInOrder.sumOf { it * (bidsInOrder.indexOf(it) + 1) }.toLong()
 }
 
 private fun getPartOneCardCounts(card: String): List<Int> {

@@ -1,13 +1,18 @@
 package year2023
 
-import java.io.File
+import aoc.AocResult
 
-fun main() {
+fun day11(input: List<String>): AocResult {
+  val result = AocResult()
+
+  var partOneSum = 0L
+  var partTwoSum = 0L
+
   val galaxies: MutableList<Pair<Int, Int>> = mutableListOf()
 
   var row = 0
   var maxColumn = 0
-  File("year2023/day11.txt").forEachLine { line ->
+  input.forEach { line ->
     if (maxColumn == 0) {
       maxColumn = line.length - 1
     }
@@ -24,8 +29,6 @@ fun main() {
   val emptyRows = (0 until row).filter { !rowsWithGalaxies.contains(it) }
   val emptyColumns = (0 until row).filter { !columnsWithGalaxies.contains(it) }
 
-  var partOneSum = 0L
-  var partTwoSum = 0L
   for (i in galaxies.indices) {
     for (j in i+1  until galaxies.size) {
       val verticalSteps = getPathLength(galaxies[i].first, galaxies[j].first, emptyRows)
@@ -35,8 +38,10 @@ fun main() {
     }
   }
 
-  println("Answer for Part One: $partOneSum")
-  println("Answer for Part Two: $partTwoSum")
+  result.partOne = partOneSum
+  result.partTwo = partTwoSum
+
+  return result
 }
 
 fun getPathLength(position1: Int, position2: Int, empties: List<Int>): Pair<Long, Long> {

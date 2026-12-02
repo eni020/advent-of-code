@@ -35,4 +35,5 @@ bin/
 build/
 
 ### AoC ###
-src/main/resources/day*.txt
+src/main/resources/year*/day*.txt
+.local/

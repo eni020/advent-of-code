@@ -1,36 +1,29 @@
 package year2025
 
-import java.io.File
-import kotlin.time.measureTime
+import aoc.AocResult
 
-fun main() {
-    val timeTaken = measureTime {
-        var resultPartOne: Long
-        var resultPartTwo: Long
+fun day11(input: List<String>): AocResult {
+    val result = AocResult()
 
-        val deviceMap = mutableMapOf<String, Set<String>>()
-        File("src/main/resources/year2025/day11.txt").readLines().forEach { line ->
-            val splitLine = line.split(": ")
-            deviceMap[splitLine.first()] = splitLine.last().split(" ").toMutableSet()
-        }
-
-        val devicePathCountMap = getPathCountMap(deviceMap, "out")
-        val toFftPathCountMap = getPathCountMap(deviceMap, "fft")
-        val toDacPathCountMap = getPathCountMap(deviceMap, "dac")
-
-        resultPartOne = devicePathCountMap["you"]!!
-
-        val fromFftToDac = listOf(toFftPathCountMap["svr"]!!, toDacPathCountMap["fft"]!!, devicePathCountMap["dac"]!!)
-            .reduce { acc, num -> acc * num }
-        val fromDacToFft = listOf(toDacPathCountMap["svr"]!!, toFftPathCountMap["dac"]!!, devicePathCountMap["fft"]!!)
-            .reduce { acc, num -> acc * num }
-        resultPartTwo = fromFftToDac + fromDacToFft
-
-
-        println("Answer for Part One: $resultPartOne")
-        println("Answer for Part Two: $resultPartTwo")
+    val deviceMap = mutableMapOf<String, Set<String>>()
+    input.forEach { line ->
+        val splitLine = line.split(": ")
+        deviceMap[splitLine.first()] = splitLine.last().split(" ").toMutableSet()
     }
-    println(timeTaken)
+
+    val devicePathCountMap = getPathCountMap(deviceMap, "out")
+    val toFftPathCountMap = getPathCountMap(deviceMap, "fft")
+    val toDacPathCountMap = getPathCountMap(deviceMap, "dac")
+
+    val fromFftToDac = listOf(toFftPathCountMap["svr"]!!, toDacPathCountMap["fft"]!!, devicePathCountMap["dac"]!!)
+        .reduce { acc, num -> acc * num }
+    val fromDacToFft = listOf(toDacPathCountMap["svr"]!!, toFftPathCountMap["dac"]!!, devicePathCountMap["fft"]!!)
+        .reduce { acc, num -> acc * num }
+
+    result.partOne = devicePathCountMap["you"]!!
+    result.partTwo = fromFftToDac + fromDacToFft
+
+    return result
 }
 
 private fun getPathCountMap(deviceMap: Map<String, Set<String>>, start: String): Map<String, Long> {

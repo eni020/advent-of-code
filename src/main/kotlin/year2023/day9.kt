@@ -1,12 +1,14 @@
 package year2023
 
-import java.io.File
+import aoc.AocResult
 
-fun main() {
-  var partOneSum = 0
-  var partTwoSum = 0
+fun day9(input: List<String>): AocResult {
+  val result = AocResult()
 
-  File("year2023/day9.txt").forEachLine { line ->
+  var partOneSum = 0L
+  var partTwoSum = 0L
+
+  input.forEach { line ->
     var numbers = line.split(' ').map { it.toInt() }
     val lastNumbers = mutableListOf(numbers.last())
     val firstNumbers = mutableListOf(numbers.first())
@@ -23,8 +25,10 @@ fun main() {
     partTwoSum += calcInitialRowValue(firstNumbers, -1)
   }
 
-  println("Answer for Part One: $partOneSum")
-  println("Answer for Part Two: $partTwoSum")
+  result.partOne = partOneSum
+  result.partTwo = partTwoSum
+
+  return result
 }
 
 private fun calcInitialRowValue(nums: List<Int>, multiplier: Int): Int {
