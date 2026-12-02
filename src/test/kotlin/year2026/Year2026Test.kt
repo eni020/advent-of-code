@@ -43,6 +43,13 @@ class Year2026Test {
                 expectedPartTwo = 193050L,
                 solve = ::day1
             ),
+            DayTestCase(
+                day = 2,
+                expectedPartOne = 16L,
+                expectedPartTwo = 103L,
+                solve = ::day2,
+                sharedSample = false
+            ),
         )
     }
 }
