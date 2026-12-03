@@ -1,5 +1,7 @@
 package common
 
+import kotlin.math.sign
+
 
 enum class Direction(
     val xAxis: Int,
@@ -25,7 +27,10 @@ enum class Direction(
             SOUTH -> WEST
             WEST -> NORTH
             NORTH -> EAST
-            else -> throw IllegalArgumentException("common.Direction not supported")
+            NORTHEAST -> SOUTHEAST
+            SOUTHEAST -> SOUTHWEST
+            SOUTHWEST -> NORTHWEST
+            NORTHWEST -> NORTHEAST
         }
     }
 }

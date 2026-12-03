@@ -1,6 +1,7 @@
 package common
 
 import kotlin.math.abs
+import kotlin.math.sign
 
 data class Position(
     val row: Int,
@@ -49,6 +50,19 @@ data class Position(
 
     fun hasSameColumnWith(other: Position): Boolean {
         return isSame(column, other.column)
+    }
+
+    fun getRelativePosition(other: Position): Position {
+        return Position(row - other.row, column - other.column)
+    }
+
+    fun rotate90Degrees(): Position {
+        val turnedDirection = getDirection().turnRight()
+        return Position(turnedDirection.xAxis * abs(column), turnedDirection.yAxis * abs(row))
+    }
+
+    fun getDirection(): Direction {
+        return Direction.entries.find { it.xAxis == row.sign && it.yAxis == column.sign }!!
     }
 
     private fun isSame(num1: Int, num2: Int): Boolean {
