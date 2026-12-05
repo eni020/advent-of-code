@@ -1,7 +1,7 @@
 package year2024
 
 import aoc.AocResult
-import common.DecimalToBaseNConverterUtil
+import common.BaseNRangeUtil
 
 fun day7(input: List<String>): AocResult {
     val result = AocResult()
@@ -18,7 +18,7 @@ fun day7(input: List<String>): AocResult {
         val testResult = equation.first
         val operands = equation.second
         val operatorCount = operands.size - 1
-        for (operatorSequence in DecimalToBaseNConverterUtil.getBaseNRange(2, operatorCount)) {
+        for (operatorSequence in BaseNRangeUtil.getBaseNRange(2, operatorCount)) {
             val result = handleOperator(operatorSequence, operands)
 
             if (result == testResult) {
@@ -27,7 +27,7 @@ fun day7(input: List<String>): AocResult {
             }
         }
 
-        for (operatorSequence in DecimalToBaseNConverterUtil.getBaseNRange(3, operatorCount)) {
+        for (operatorSequence in BaseNRangeUtil.getBaseNRange(3, operatorCount)) {
             val result = handleOperator(operatorSequence, operands)
 
             if (result == testResult) {

@@ -1,7 +1,6 @@
 package year2026
 
 import aoc.AocResult
-import common.DecimalToBaseNConverterUtil
 import kotlin.math.floor
 
 fun day5(input: List<String>): AocResult {
@@ -40,7 +39,7 @@ fun press(button: String, displayed: Int): Int {
         button[0] == '*' -> displayed * button.drop(1).toInt()
         button[0] == '/' -> floor(displayed.toFloat() / button.drop(1).toFloat()).toInt()
         button.contains("->") -> displayed.toString().replace(button[0], button[3]).toInt()
-        button == "oct" -> DecimalToBaseNConverterUtil.getBaseNFromDecimal(8, displayed).toInt()
+        button == "oct" -> displayed.toString(8).toInt()
         button == "bksp" -> if (displayed < 10) 0 else displayed.toString().dropLast(1).toInt()
         else -> displayed
     }

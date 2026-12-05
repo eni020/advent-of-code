@@ -1,7 +1,7 @@
 package year2025
 
 import aoc.AocResult
-import common.DecimalToBaseNConverterUtil
+import common.BaseNRangeUtil
 
 fun day10(input: List<String>): AocResult {
     val result = AocResult()
@@ -16,7 +16,7 @@ fun day10(input: List<String>): AocResult {
         parseInput(line, buttons, indicatorLights, joltageRequirements)
 
         val configs = mutableMapOf<List<Int>, Int>()
-        for (configStr in DecimalToBaseNConverterUtil.getBaseNRange(2, buttons.size, 1)) {
+        for (configStr in BaseNRangeUtil.getBaseNRange(2, buttons.size, 1)) {
             val flattenConfig = configStr.indices.filter { configStr[it] == '1' }.map { buttons[it] }.toSet().flatten()
             val countList = indicatorLights.indices.map { idx -> flattenConfig.count { it == idx } }
             configs.putIfAbsent(countList, configStr.count { it == '1' })
