@@ -9,10 +9,12 @@ class DecimalToBaseNConverterUtil {
                 return listOf()
             }
 
-            return (start..<base.toDouble().pow(maxLength).toInt()).map { getBaseNFromDecimal(base, it, maxLength) }.sortedBy { baseN -> baseN.filter { it =='1' }.length }
+            return (start..<base.toDouble().pow(maxLength).toInt())
+                .map { getBaseNFromDecimal(base, it, maxLength) }
+                .sortedBy { baseN -> baseN.filter { it =='1' }.length }
         }
 
-        private fun getBaseNFromDecimal(base: Int, decimal: Int, padding: Int): String {
+        fun getBaseNFromDecimal(base: Int, decimal: Int, padding: Int = 0): String {
             var result = ""
             var d = decimal
             while (d > 0) {
@@ -21,7 +23,7 @@ class DecimalToBaseNConverterUtil {
                 d = (d - mod) / base
             }
 
-            return result.reversed().padStart(padding, '0')
+            return if (result == "") "0" else result.reversed().padStart(padding, '0')
         }
     }
 

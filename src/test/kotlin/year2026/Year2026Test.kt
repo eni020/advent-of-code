@@ -37,31 +37,37 @@ class Year2026Test {
 
         @JvmStatic
         fun days(): Stream<DayTestCase> = Stream.of(
-//            DayTestCase(
-//                day = 1,
-//                expectedPartOne = 186276L,
-//                expectedPartTwo = 193050L,
-//                solve = ::day1
-//            ),
-//            DayTestCase(
-//                day = 2,
-//                expectedPartOne = 16L,
-//                expectedPartTwo = 103L,
-//                solve = ::day2,
-//                sharedSample = false
-//            ),
-//            DayTestCase(
-//                day = 3,
-//                expectedPartOne = 1L,
-//                expectedPartTwo = 5L,
-//                solve = ::day3
-//            ),
+            DayTestCase(
+                day = 1,
+                expectedPartOne = 186276L,
+                expectedPartTwo = 193050L,
+                solve = ::day1
+            ),
+            DayTestCase(
+                day = 2,
+                expectedPartOne = 16L,
+                expectedPartTwo = 103L,
+                solve = ::day2,
+                sharedSample = false
+            ),
+            DayTestCase(
+                day = 3,
+                expectedPartOne = 1L,
+                expectedPartTwo = 5L,
+                solve = ::day3
+            ),
             DayTestCase(
                 day = 4,
                 expectedPartOne = 16L,
                 expectedPartTwo = 16L,
                 solve = ::day4,
                 sharedSample = false
+            ),
+            DayTestCase(
+                day = 5,
+                expectedPartOne = 4268L,
+                expectedPartTwo = 35332647L,
+                solve = ::day5
             ),
         )
     }
