@@ -3,7 +3,7 @@ package year2023
 import aoc.AocResult
 import kotlin.math.pow
 
-fun day4(input: List<String>): AocResult {
+fun day4(input: List<String>, additionalInput: List<String>): AocResult {
   val result = AocResult()
 
   var sumOfPoints = 0L

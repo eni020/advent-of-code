@@ -4,7 +4,7 @@ import aoc.AocResult
 import common.Position
 import kotlin.math.max
 
-fun day4(input: List<String>): AocResult {
+fun day4(input: List<String>, additionalInput: List<String>): AocResult {
     val result = AocResult()
 
     var partTwoCount = 0L

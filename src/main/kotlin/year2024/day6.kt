@@ -4,7 +4,7 @@ import aoc.AocResult
 import common.Direction
 import common.Position
 
-fun day6(input: List<String>): AocResult {
+fun day6(input: List<String>, additionalInput: List<String>): AocResult {
     val result = AocResult()
 
     val obstructions: MutableList<Position> = mutableListOf()

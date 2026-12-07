@@ -2,7 +2,7 @@ package year2025
 
 import aoc.AocResult
 
-fun day11(input: List<String>): AocResult {
+fun day11(input: List<String>, additionalInput: List<String>): AocResult {
     val result = AocResult()
 
     val deviceMap = mutableMapOf<String, Set<String>>()

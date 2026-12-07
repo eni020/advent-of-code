@@ -4,7 +4,7 @@ import aoc.AocResult
 import common.Direction
 import common.Position
 
-fun day4(input: List<String>): AocResult {
+fun day4(input: List<String>, additionalInput: List<String>): AocResult {
     val result = AocResult()
 
     var resultPartOne = 0L

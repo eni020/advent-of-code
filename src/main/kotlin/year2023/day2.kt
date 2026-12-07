@@ -2,7 +2,7 @@ package year2023
 
 import aoc.AocResult
 
-fun day2(input: List<String>): AocResult {
+fun day2(input: List<String>, additionalInput: List<String>): AocResult {
   val result = AocResult()
 
   var sumOfPossibleIdValues = 0L

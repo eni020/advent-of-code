@@ -12,9 +12,9 @@ fun main(args: Array<String>) {
     AocRunner.run(year, day, solve)
 }
 
-private fun getSolveFunction(year: Int, day: Int): (List<String>) -> AocResult {
+private fun getSolveFunction(year: Int, day: Int): (List<String>, List<String>) -> AocResult {
     val className = "year$year.Day${day}Kt"
-    val method = Class.forName(className).getMethod("day$day", List::class.java)
+    val method = Class.forName(className).getMethod("day$day", List::class.java, List::class.java)
 
-    return { input -> method.invoke(null, input) as AocResult }
+    return { input, additionalInput -> method.invoke(null, input, additionalInput) as AocResult }
 }

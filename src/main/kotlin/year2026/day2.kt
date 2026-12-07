@@ -4,7 +4,7 @@ import aoc.AocResult
 
 private val waypoints = arrayOf('r', 'o', 'y', 'g', 'b', 'v')
 
-fun day2(input: List<String>): AocResult {
+fun day2(input: List<String>, additionalInput: List<String>): AocResult {
     val result = AocResult()
 
     val program = input[0]

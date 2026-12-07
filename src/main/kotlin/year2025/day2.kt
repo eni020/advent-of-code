@@ -4,7 +4,7 @@ import aoc.AocResult
 import kotlin.math.max
 import kotlin.math.min
 
-fun day2(input: List<String>): AocResult {
+fun day2(input: List<String>, additionalInput: List<String>): AocResult {
     val result = AocResult()
 
     var partOneSum = 0L

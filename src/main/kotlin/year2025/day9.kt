@@ -5,7 +5,7 @@ import common.Position
 import kotlin.math.max
 import kotlin.math.min
 
-fun day9(input: List<String>): AocResult {
+fun day9(input: List<String>, additionalInput: List<String>): AocResult {
     val result = AocResult()
 
     val redTiles = input

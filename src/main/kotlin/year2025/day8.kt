@@ -3,7 +3,7 @@ package year2025
 import aoc.AocResult
 import common.Coordinate
 
-fun day8(input: List<String>): AocResult {
+fun day8(input: List<String>, additionalInput: List<String>): AocResult {
     val result = AocResult()
 
     val coordinates = input

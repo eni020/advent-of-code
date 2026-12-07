@@ -3,7 +3,7 @@ package year2024
 import aoc.AocResult
 import common.BaseNRangeUtil
 
-fun day7(input: List<String>): AocResult {
+fun day7(input: List<String>, additionalInput: List<String>): AocResult {
     val result = AocResult()
 
     var resultPartOne = 0L

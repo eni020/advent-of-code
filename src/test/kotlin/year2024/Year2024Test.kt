@@ -20,6 +20,7 @@ class Year2024Test {
             testCase.expectedPartOne,
             testCase.expectedPartTwo,
             testCase.sharedSample,
+            testCase.hasAdditionalInput
         )
     }
 
@@ -29,7 +30,8 @@ class Year2024Test {
         AocTestRunner.runOnInput(
             year,
             testCase.day,
-            testCase.solve
+            testCase.solve,
+            testCase.hasAdditionalInput
         )
     }
 

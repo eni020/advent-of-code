@@ -4,7 +4,7 @@ import aoc.AocResult
 
 private const val REGEX = "mul\\((\\d+),(\\d+)\\)"
 
-fun day3(input: List<String>): AocResult {
+fun day3(input: List<String>, additionalInput: List<String>): AocResult {
   val result = AocResult()
 
   var resultPartOne = 0L

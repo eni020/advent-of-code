@@ -10,31 +10,38 @@ object AocTestRunner {
     fun runOnSample(
         year: Int,
         day: Int,
-        solve: (List<String>) -> AocResult,
+        solve: (List<String>, List<String>) -> AocResult,
         expectedPartOne: String?,
         expectedPartTwo: String?,
         sharedSample: Boolean,
+        hasAdditionalInput: Boolean,
     ) {
 
         println()
         println("Advent of Code $year - Day $day (sample)")
 
+        val additionalInput = if (hasAdditionalInput) {
+            readSample(year, "day${day}_additional.txt") ?: error("Additional input not found")
+        } else {
+            emptyList()
+        }
+
         if (sharedSample) {
             val sharedSample = readSample(year, "day$day.txt") ?: error("Sample file not found")
-            execute(sharedSample, solve, expectedPartOne, expectedPartTwo)
+            execute(sharedSample, additionalInput, solve, expectedPartOne, expectedPartTwo)
         } else {
             if (expectedPartOne != null) {
                 val sample = readSample(year, "day${day}_part_one.txt")
                     ?: error("Part One sample not found for $year Day $day")
 
-                execute(sample, solve, expectedPartOne, null)
+                execute(sample, additionalInput, solve, expectedPartOne, null)
             }
 
             if (expectedPartTwo != null) {
                 val sample = readSample(year, "day${day}_part_two.txt")
                     ?: error("Part Two sample not found for $year Day $day")
 
-                execute(sample, solve, null, expectedPartTwo)
+                execute(sample, additionalInput, solve, null, expectedPartTwo)
             }
         }
     }
@@ -42,7 +49,8 @@ object AocTestRunner {
     fun runOnInput(
         year: Int,
         day: Int,
-        solve: (List<String>) -> AocResult
+        solve: (List<String>, List<String>) -> AocResult,
+        hasAdditionalInput: Boolean,
     ) {
         val resourcePath = "/year$year/day$day.txt"
 
@@ -58,8 +66,16 @@ object AocTestRunner {
         println()
         if (expectedPartOne != null || expectedPartTwo != null) {
             println("Advent of Code $year - Day $day (input)")
-
-            execute(input, solve, expectedPartOne, expectedPartTwo)
+            val additionalInput = if (hasAdditionalInput) {
+                val additionalInputResourcePath = "/year$year/day${day}_additional.txt"
+                File("src/main/resources$additionalInputResourcePath")
+                    .takeIf { it.exists() }
+                    ?.readLines()
+                    ?: error("Input file not found: $additionalInputResourcePath")
+            } else {
+                emptyList()
+            }
+            execute(input, additionalInput, solve, expectedPartOne, expectedPartTwo)
         } else {
             println("Skipped: Advent of Code $year - Day $day (input)")
         }
@@ -77,14 +93,15 @@ object AocTestRunner {
 
     private fun execute(
         input: List<String>,
-        solve: (List<String>) -> AocResult,
+        additionalInput: List<String>,
+        solve: (List<String>, List<String>) -> AocResult,
         expectedPartOne: Any?,
         expectedPartTwo: Any?
     ) {
         lateinit var result: AocResult
 
         val executionTime = measureTime {
-            result =  solve(input)
+            result =  solve(input, additionalInput)
         }
 
         println("--------------------------------")

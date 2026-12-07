@@ -2,7 +2,7 @@ package year2025
 
 import aoc.AocResult
 
-fun day7(input: List<String>): AocResult {
+fun day7(input: List<String>, additionalInput: List<String>): AocResult {
     val result = AocResult()
 
     var partOneCount = 0L

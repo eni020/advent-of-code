@@ -2,7 +2,7 @@ package year2026
 
 import aoc.AocResult
 
-fun day1(input: List<String>): AocResult {
+fun day1(input: List<String>, additionalInput: List<String>): AocResult {
     val result = AocResult()
 
     val containers = input.map { it.toLong() }

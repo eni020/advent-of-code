@@ -2,7 +2,7 @@ package year2025
 
 import aoc.AocResult
 
-fun day12(input: List<String>): AocResult {
+fun day12(input: List<String>, additionalInput: List<String>): AocResult {
     val result = AocResult()
 
     val lastEmptyLine = input.indices.last { input[it].isEmpty() }

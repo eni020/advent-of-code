@@ -8,11 +8,15 @@ object AocRunner {
     fun run(
         year: Int,
         day: Int,
-        solve: (List<String>) -> AocResult
+        solve: (List<String>, List<String>) -> AocResult
     ) {
         val inputFile = File(
             "src/main/resources/year$year/day$day.txt"
         )
+        val additionalInputFile = File(
+            "src/main/resources/year$year/day${day}_additional.txt"
+        )
+        val additionalInput = if (additionalInputFile.canRead()) additionalInputFile.readLines() else emptyList()
 
         require(inputFile.exists()) {
             "Input file not found: ${inputFile.path}"
@@ -21,7 +25,7 @@ object AocRunner {
         lateinit var result: AocResult
 
         val executionTime = measureTime {
-            result = solve(inputFile.readLines())
+            result = solve(inputFile.readLines(), additionalInput)
         }
 
         println()

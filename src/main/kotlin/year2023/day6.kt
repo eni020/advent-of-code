@@ -2,7 +2,7 @@ package year2023
 
 import aoc.AocResult
 
-fun day6(input: List<String>): AocResult {
+fun day6(input: List<String>, additionalInput: List<String>): AocResult {
   val result = AocResult()
 
   val partOneNumbers = input.map { line -> line.split(' ').filter { e -> e.toIntOrNull() != null }.map { it.toLong() } }

@@ -3,7 +3,7 @@ package year2026
 import aoc.AocResult
 import kotlin.math.floor
 
-fun day5(input: List<String>): AocResult {
+fun day5(input: List<String>, additionalInput: List<String>): AocResult {
     val result = AocResult()
 
     var partOneSum = 0L

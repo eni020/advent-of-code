@@ -4,7 +4,7 @@ import aoc.AocResult
 import kotlin.collections.associateWith
 import kotlin.math.min
 
-fun day4(input: List<String>): AocResult {
+fun day4(input: List<String>, additionalInput: List<String>): AocResult {
     val result = AocResult()
 
     val barcodeMap = input.toSet().associateWith { line ->
