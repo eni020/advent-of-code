@@ -71,6 +71,13 @@ class Year2026Test {
                 expectedPartTwo = "35332647",
                 solve = ::day5
             ),
+            DayTestCase(
+                day = 6,
+                expectedPartOne = "6",
+                expectedPartTwo = "12,22",
+                solve = ::day6,
+                hasAdditionalInput = true
+            ),
         )
     }
 }
