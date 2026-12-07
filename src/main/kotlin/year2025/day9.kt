@@ -41,8 +41,8 @@ fun day9(input: List<String>): AocResult {
         }
     }
 
-    result.partOne = rectangles.maxOf { it.area }
-    result.partTwo = part2MaxArea
+    result.partOne = rectangles.maxOf { it.area }.toString()
+    result.partTwo = part2MaxArea.toString()
 
     return result
 }

@@ -25,8 +25,8 @@ fun day9(input: List<String>): AocResult {
     partTwoSum += calcInitialRowValue(firstNumbers, -1)
   }
 
-  result.partOne = partOneSum
-  result.partTwo = partTwoSum
+  result.partOne = partOneSum.toString()
+  result.partTwo = partTwoSum.toString()
 
   return result
 }

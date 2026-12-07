@@ -45,7 +45,7 @@ fun day10(input: List<String>): AocResult {
   val newS = getNewS(tiles, visitedTiles)
   tiles[sRow][sColumn] = mapOfTiles[newS]!!
 
-  result.partOne = step / 2L
+  result.partOne = (step / 2).toString()
   result.partTwo = getPartTwoSum(visitedTiles, tiles)
 
   return result
@@ -55,7 +55,7 @@ fun day10(input: List<String>): AocResult {
 private fun getPartTwoSum(
   visitedTiles: List<Pair<Int, Int>>,
   tiles: List<List<Direction>>
-): Long {
+): String {
   var partTwoSum = 0L
   visitedTiles.sortedWith(compareBy({ it.first }, { it.second }))
   tiles.indices.forEach { row ->
@@ -69,7 +69,7 @@ private fun getPartTwoSum(
       }
     }
   }
-  return partTwoSum
+  return partTwoSum.toString()
 }
 
 private fun getNewS(

@@ -27,8 +27,8 @@ fun day5(input: List<String>): AocResult {
     println(partOneSum)
 
 
-    result.partOne = partOneSum
-    result.partTwo = numbers.sum().toLong()
+    result.partOne = partOneSum.toString()
+    result.partTwo = numbers.sum().toString()
 
     return result
 }

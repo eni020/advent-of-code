@@ -12,8 +12,8 @@ fun day2(input: List<String>): AocResult {
     val rearrangedProgram = program.toMutableList()
         .sortedBy { if(waypoints.indexOf(it) == 0) 0 else reversedWaypoints.indexOf(it) + 1 }
 
-    result.partOne = getDistance(program.toList())
-    result.partTwo = getDistance(rearrangedProgram)
+    result.partOne = getDistance(program.toList()).toString()
+    result.partTwo = getDistance(rearrangedProgram).toString()
 
     return result
 }

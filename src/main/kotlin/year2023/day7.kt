@@ -29,11 +29,11 @@ fun day7(input: List<String>): AocResult {
 }
 
 
-private fun getTotalWinnings(cardsByTypes: Map<Int, MutableMap<String, Int>>, strengthOrder: String): Long {
+private fun getTotalWinnings(cardsByTypes: Map<Int, MutableMap<String, Int>>, strengthOrder: String): String {
   val bidsInOrder = cardsByTypes.map { (_, cards) ->
     cards.toSortedMap { x, y -> compare(x, y, strengthOrder) }.map { it.value }
   }.flatten()
-  return bidsInOrder.sumOf { it * (bidsInOrder.indexOf(it) + 1) }.toLong()
+  return bidsInOrder.sumOf { it * (bidsInOrder.indexOf(it) + 1) }.toString()
 }
 
 private fun getPartOneCardCounts(card: String): List<Int> {

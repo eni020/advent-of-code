@@ -38,8 +38,8 @@ fun day6(input: List<String>): AocResult {
         }
     }
 
-    result.partOne = stepsWithDirection.map { it.first }.distinct().size.toLong()
-    result.partTwo = asd.size.toLong()
+    result.partOne = stepsWithDirection.map { it.first }.distinct().size.toString()
+    result.partTwo = asd.size.toString()
 
     return result
 }

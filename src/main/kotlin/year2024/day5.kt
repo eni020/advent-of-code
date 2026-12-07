@@ -28,8 +28,8 @@ fun day5(input: List<String>): AocResult {
         }
     }
 
-    result.partOne = resultPartOne
-    result.partTwo = resultPartTwo
+    result.partOne = resultPartOne.toString()
+    result.partTwo = resultPartTwo.toString()
 
     return result
 }

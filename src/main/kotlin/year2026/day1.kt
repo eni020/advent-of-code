@@ -9,8 +9,8 @@ fun day1(input: List<String>): AocResult {
     val orderedContainers =
         containers.groupingBy { it }.eachCount().entries.sortedByDescending { (_, count) -> count }.map { it.key }
 
-    result.partOne = orderedContainers.take(3).reduce { acc, num -> acc * num }
-    result.partTwo = orderedContainers.takeLast(3).reduce { acc, num -> acc * num }
+    result.partOne = orderedContainers.take(3).reduce { acc, num -> acc * num }.toString()
+    result.partTwo = orderedContainers.takeLast(3).reduce { acc, num -> acc * num }.toString()
 
     return result
 }

@@ -30,8 +30,8 @@ fun day7(input: List<String>): AocResult {
         visitedInPreviousLine = visitedInActLine
     }
 
-    result.partOne = partOneCount
-    result.partTwo = visitedInPreviousLine.values.sum()
+    result.partOne = partOneCount.toString()
+    result.partTwo = visitedInPreviousLine.values.sum().toString()
 
     return result
 }

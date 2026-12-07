@@ -41,8 +41,8 @@ fun day3(input: List<String>): AocResult {
     rowNum += 1
   }
 
-  result.partOne = adjacentNumbers.sumOf<Number> { it.value }.toLong()
-  result.partTwo = sumOfGearRatios
+  result.partOne = adjacentNumbers.sumOf<Number> { it.value }.toString()
+  result.partTwo = sumOfGearRatios.toString()
 
   return result
 }

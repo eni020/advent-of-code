@@ -1,6 +1,6 @@
 package aoc
 
 data class AocResult(
-    var partOne: Long? = null,
-    var partTwo: Long? = null
+    var partOne: String? = null,
+    var partTwo: String? = null
 )

@@ -11,8 +11,8 @@ object AocTestRunner {
         year: Int,
         day: Int,
         solve: (List<String>) -> AocResult,
-        expectedPartOne: Any?,
-        expectedPartTwo: Any?,
+        expectedPartOne: String?,
+        expectedPartTwo: String?,
         sharedSample: Boolean,
     ) {
 

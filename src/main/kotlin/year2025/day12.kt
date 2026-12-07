@@ -17,7 +17,7 @@ fun day12(input: List<String>): AocResult {
         regions.add(Pair(Region(width, length), presentMap))
     }
 
-    result.partOne = regions.count { (region, presentMap) -> region.getArea() >= 9 * presentMap.values.sum() }.toLong()
+    result.partOne = regions.count { (region, presentMap) -> region.getArea() >= 9 * presentMap.values.sum() }.toString()
 
     return result
 }

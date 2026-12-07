@@ -38,8 +38,8 @@ fun day4(input: List<String>): AocResult {
         rowNum++
     }
 
-    result.partOne = resultPartOne
-    result.partTwo = resultPartTwo
+    result.partOne = resultPartOne.toString()
+    result.partTwo = resultPartTwo.toString()
 
     return result
 }

@@ -49,8 +49,8 @@ fun day8(input: List<String>): AocResult {
     keys = newKeys
   }
 
-  result.partOne = partOneSteps
-  result.partTwo = findLCMOfListOfNumbers(steps)
+  result.partOne = partOneSteps.toString()
+  result.partTwo = findLCMOfListOfNumbers(steps).toString()
 
   return result
 }

@@ -40,8 +40,8 @@ fun day5(input: List<String>): AocResult {
         uniqueRanges.add(range)
     }
 
-    result.partOne = partOneCount
-    result.partTwo = uniqueRanges.sumOf { it.last - it.first + 1 }
+    result.partOne = partOneCount.toString()
+    result.partTwo = uniqueRanges.sumOf { it.last - it.first + 1 }.toString()
 
     return result
 }

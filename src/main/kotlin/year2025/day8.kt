@@ -28,24 +28,24 @@ fun day8(input: List<String>): AocResult {
     return result
 }
 
-fun getPart1(connections: List<Connection>): Long {
+fun getPart1(connections: List<Connection>): String {
     val circuits = mutableListOf<MutableSet<Coordinate>>()
     for (connection in connections) {
         handleCircuitConnect(circuits, connection.getCoordinates())
     }
-    return circuits.map { it.size }.sortedDescending().take(3).reduce { acc, size -> acc * size }.toLong()
+    return circuits.map { it.size }.sortedDescending().take(3).reduce { acc, size -> acc * size }.toString()
 }
 
-fun getPart2(connections: List<Connection>, jboxCount: Int): Long {
+fun getPart2(connections: List<Connection>, jboxCount: Int): String {
     val circuits = mutableListOf<MutableSet<Coordinate>>()
     for (connection in connections) {
         val coordinates = connection.getCoordinates()
         val circuitLength = handleCircuitConnect(circuits, coordinates)
         if (circuitLength == jboxCount) {
-            return coordinates.map { it.x.toLong() }.reduce { acc, x -> acc * x }
+            return coordinates.map { it.x.toLong() }.reduce { acc, x -> acc * x }.toString()
         }
     }
-    return 0
+    return "0"
 }
 
 private fun handleCircuitConnect(

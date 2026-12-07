@@ -20,8 +20,8 @@ fun day11(input: List<String>): AocResult {
     val fromDacToFft = listOf(toDacPathCountMap["svr"]!!, toFftPathCountMap["dac"]!!, devicePathCountMap["fft"]!!)
         .reduce { acc, num -> acc * num }
 
-    result.partOne = devicePathCountMap["you"]!!
-    result.partTwo = fromFftToDac + fromDacToFft
+    result.partOne = devicePathCountMap["you"]!!.toString()
+    result.partTwo = (fromFftToDac + fromDacToFft).toString()
 
     return result
 }

@@ -32,8 +32,8 @@ fun day4(input: List<String>): AocResult {
     }
   }
 
-  result.partOne = sumOfPoints
-  result.partTwo = instancesByScratchcards.values.sumOf { it }.toLong()
+  result.partOne = sumOfPoints.toString()
+  result.partTwo = instancesByScratchcards.values.sumOf { it }.toString()
 
   return result
 }

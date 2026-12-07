@@ -14,8 +14,8 @@ fun day3(input: List<String>): AocResult {
         partTwoSum += getLargestJoltage(line, 12)
     }
 
-    result.partOne = partOneSum
-    result.partTwo = partTwoSum
+    result.partOne = partOneSum.toString()
+    result.partTwo = partTwoSum.toString()
 
     return result
 }

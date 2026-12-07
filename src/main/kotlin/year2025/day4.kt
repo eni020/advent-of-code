@@ -41,8 +41,8 @@ fun day4(input: List<String>): AocResult {
         }
     }
 
-    result.partOne = partOneRolls.size.toLong()
-    result.partTwo = partTwoCount
+    result.partOne = partOneRolls.size.toString()
+    result.partTwo = partTwoCount.toString()
 
     return result
 }

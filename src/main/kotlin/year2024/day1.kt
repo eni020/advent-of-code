@@ -30,8 +30,8 @@ fun day1(input: List<String>): AocResult {
     resultPartTwo += element * map[element]!!
   }
 
-  result.partOne = resultPartOne
-  result.partTwo = resultPartTwo
+  result.partOne = resultPartOne.toString()
+  result.partTwo = resultPartTwo.toString()
 
   return result
 }

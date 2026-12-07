@@ -31,8 +31,8 @@ fun day1(input: List<String>): AocResult {
     partTwoSum += partTwoFirstDigit * 10 + partTwoLastDigit
   }
 
-  result.partOne = partOneSum
-  result.partTwo = partTwoSum
+  result.partOne = partOneSum.toString()
+  result.partTwo = partTwoSum.toString()
 
   return result
 }

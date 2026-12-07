@@ -37,8 +37,8 @@ fun day1(input: List<String>): AocResult {
     }
 
 
-    result.partOne = zeroPositionCount
-    result.partTwo = zeroClickCount
+    result.partOne = zeroPositionCount.toString()
+    result.partTwo = zeroClickCount.toString()
 
     return result
 }

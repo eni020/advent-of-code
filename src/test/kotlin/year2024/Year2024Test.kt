@@ -39,44 +39,44 @@ class Year2024Test {
         fun days(): Stream<DayTestCase> = Stream.of(
             DayTestCase(
                 day = 1,
-                expectedPartOne = 11L,
-                expectedPartTwo = 31L,
+                expectedPartOne = "11",
+                expectedPartTwo = "31",
                 solve = ::day1
             ),
             DayTestCase(
                 day = 2,
-                expectedPartOne = 2L,
-                expectedPartTwo = 4L,
+                expectedPartOne = "2",
+                expectedPartTwo = "4",
                 solve = ::day2
             ),
             DayTestCase(
                 day = 3,
-                expectedPartOne = 161L,
-                expectedPartTwo = 48L,
+                expectedPartOne = "161",
+                expectedPartTwo = "48",
                 solve = ::day3
             ),
             DayTestCase(
                 day = 4,
-                expectedPartOne = 18L,
-                expectedPartTwo = 9L,
+                expectedPartOne = "18",
+                expectedPartTwo = "9",
                 solve = ::day4
             ),
             DayTestCase(
                 day = 5,
-                expectedPartOne = 143L,
-                expectedPartTwo = 123L,
+                expectedPartOne = "143",
+                expectedPartTwo = "123",
                 solve = ::day5
             ),
             DayTestCase(
                 day = 6,
-                expectedPartOne = 41L,
-                expectedPartTwo = 6L,
+                expectedPartOne = "41",
+                expectedPartTwo = "6",
                 solve = ::day6
             ),
             DayTestCase(
                 day = 7,
-                expectedPartOne = 3749L,
-                expectedPartTwo = 11387L,
+                expectedPartOne = "3749",
+                expectedPartTwo = "11387",
                 solve = ::day7
             ),
         )

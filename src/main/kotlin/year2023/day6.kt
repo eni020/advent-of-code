@@ -14,8 +14,8 @@ fun day6(input: List<String>): AocResult {
   val partTwoNumbers = input.map { line -> line.filter { it.isDigit() }.toLong() }
   val partTwoWaysToWin = getWaysToWin(partTwoNumbers[0], partTwoNumbers[1])
 
-  result.partOne = partOneWaysToWin
-  result.partTwo = partTwoWaysToWin
+  result.partOne = partOneWaysToWin.toString()
+  result.partTwo = partTwoWaysToWin.toString()
 
   return result
 }

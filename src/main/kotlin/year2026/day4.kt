@@ -11,8 +11,8 @@ fun day4(input: List<String>): AocResult {
         if (line.toSet().count { it != '?' } <= 1) 1 else findInstruction(line).length
     }
 
-    result.partOne = input.sumOf { barcodeMap[it]!! }.toLong()
-    result.partTwo = findInstruction(input.joinToString("")).length.toLong()
+    result.partOne = input.sumOf { barcodeMap[it]!! }.toString()
+    result.partTwo = findInstruction(input.joinToString("")).length.toString()
 
     return result
 }

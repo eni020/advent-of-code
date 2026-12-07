@@ -28,8 +28,8 @@ fun day10(input: List<String>): AocResult {
         resultPartTwo += getCount(cache, joltageRequirements).min()
     }
 
-    result.partOne = resultPartOne
-    result.partTwo = resultPartTwo
+    result.partOne = resultPartOne.toString()
+    result.partTwo = resultPartTwo.toString()
 
     return result
 }

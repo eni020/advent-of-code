@@ -25,8 +25,8 @@ fun day2(input: List<String>): AocResult {
 
   }
 
-  result.partOne = sumOfPossibleIdValues
-  result.partTwo = sumOfMinCubes
+  result.partOne = sumOfPossibleIdValues.toString()
+  result.partTwo = sumOfMinCubes.toString()
 
   return result
 }

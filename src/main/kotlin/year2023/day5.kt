@@ -34,8 +34,8 @@ fun day5(input: List<String>): AocResult {
         }
     }
 
-    result.partOne = partOneElements.minOf { it }
-    result.partTwo = partTwoElements.minOf { it.first }
+    result.partOne = partOneElements.minOf { it }.toString()
+    result.partTwo = partTwoElements.minOf { it.first }.toString()
 
     return result
 }

@@ -39,71 +39,71 @@ class Year2023Test {
         fun days(): Stream<DayTestCase> = Stream.of(
             DayTestCase(
                 day = 1,
-                expectedPartOne = 142L,
-                expectedPartTwo = 281L,
+                expectedPartOne = "142",
+                expectedPartTwo = "281",
                 solve = ::day1,
                 sharedSample = false,
             ),
             DayTestCase(
                 day = 2,
-                expectedPartOne = 8L,
-                expectedPartTwo = 2286L,
+                expectedPartOne = "8",
+                expectedPartTwo = "2286",
                 solve = ::day2
             ),
             DayTestCase(
                 day = 3,
-                expectedPartOne = 4361L,
-                expectedPartTwo = 467835L,
+                expectedPartOne = "4361",
+                expectedPartTwo = "467835",
                 solve = ::day3
             ),
             DayTestCase(
                 day = 4,
-                expectedPartOne = 13L,
-                expectedPartTwo = 30L,
+                expectedPartOne = "13",
+                expectedPartTwo = "30",
                 solve = ::day4
             ),
             DayTestCase(
                 day = 5,
-                expectedPartOne = 35L,
-                expectedPartTwo = 46L,
+                expectedPartOne = "35",
+                expectedPartTwo = "46",
                 solve = ::day5
             ),
             DayTestCase(
                 day = 6,
-                expectedPartOne = 288L,
-                expectedPartTwo = 71503L,
+                expectedPartOne = "288",
+                expectedPartTwo = "71503",
                 solve = ::day6
             ),
             DayTestCase(
                 day = 7,
-                expectedPartOne = 6440L,
-                expectedPartTwo = 5905L,
+                expectedPartOne = "6440",
+                expectedPartTwo = "5905",
                 solve = ::day7
             ),
             DayTestCase(
                 day = 8,
-                expectedPartOne = 2L,
-                expectedPartTwo = 6L,
+                expectedPartOne = "2",
+                expectedPartTwo = "6",
                 solve = ::day8,
                 sharedSample = false,
             ),
             DayTestCase(
                 day = 9,
-                expectedPartOne = 114L,
-                expectedPartTwo = 2L,
+                expectedPartOne = "114",
+                expectedPartTwo = "2",
                 solve = ::day9
             ),
             DayTestCase(
                 day = 10,
-                expectedPartOne = 8L,
-                expectedPartTwo = 10L,
+                expectedPartOne = "8",
+                expectedPartTwo = "10",
                 solve = ::day10,
                 sharedSample = false,
             ),
             DayTestCase(
                 day = 11,
-                expectedPartOne = 374L,
-                expectedPartTwo = 8410L,
+                expectedPartOne = "374",
+                expectedPartTwo = "8410",
                 solve = ::day11
             ),
         )

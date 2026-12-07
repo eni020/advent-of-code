@@ -51,8 +51,8 @@ fun day6(input: List<String>): AocResult {
         }
     }
 
-    result.partOne = partOneSum
-    result.partTwo = partTwoSum
+    result.partOne = partOneSum.toString()
+    result.partTwo = partTwoSum.toString()
 
     return result
 }
