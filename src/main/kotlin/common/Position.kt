@@ -72,4 +72,9 @@ data class Position(
     private fun isNeighbour(num1: Int, num2: Int, distance: Int): Boolean {
         return abs(num1 - num2) == distance
     }
+
+    companion object {
+        fun getFromString(string: String, rowIndex: Int = 0): Position =
+            string.split(",").let { Position(it[rowIndex].toInt(), it[1 - rowIndex].toInt()) }
+    }
 }

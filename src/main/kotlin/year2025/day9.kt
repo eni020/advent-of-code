@@ -10,8 +10,7 @@ fun day9(input: List<String>, additionalInput: List<String>): AocResult {
 
     val redTiles = input
         .map { line ->
-            val splitLine = line.split(",").map { it.toInt() }
-            Position(splitLine[1], splitLine[0])
+            Position.getFromString(line, 1)
         }
 
     val horizontalLines = mutableSetOf<HorizontalLine>()

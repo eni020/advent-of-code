@@ -23,7 +23,7 @@ fun day6(input: List<String>, additionalInput: List<String>): AocResult {
     val lightToFind = additionalInput[0].toInt()
     val specCoordinates = additionalInput.drop(1).associate { line ->
         val split = line.split(":")
-        split[0].toInt() to split[1].split(",").let { Position(it[0].toInt(), it[1].toInt()) }
+        split[0].toInt() to Position.getFromString(split[1])
     }
     val filteredCoordinateMap1 = coordinateMap.filterKeys { it in arrayOf(1, 2, 3, lightToFind) }
     val filteredCoordinateMap2 = filteredCoordinateMap1.mapValues { Position(it.value.column, it.value.row) }
