@@ -11,6 +11,8 @@ object PuzzleAnswerHelper {
         }
     }
 
-    fun get(year: Int, day: Int, part: String): String? =
-        properties.getProperty("$year.$day.part$part")
+    fun get(year: Int, day: Int, part: String): String? {
+        val property = properties.getProperty("$year.$day.part$part")
+        return if(property != "null") property else null
+    }
 }

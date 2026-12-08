@@ -43,10 +43,10 @@ fun day6(input: List<String>, additionalInput: List<String>): AocResult {
         it[1]!!.row - it[2]!!.row == specCoordinates[1]!!.row - specCoordinates[2]!!.row
                 && it[1]!!.column - it[2]!!.column == specCoordinates[1]!!.column - specCoordinates[2]!!.column
     }!!.let {
-        println(it)
-        val row = it[lightToFind]!!.row + specCoordinates[1]!!.row - it[1]!!.row
-        val column = it[lightToFind]!!.column + specCoordinates[1]!!.column - it[1]!!.column
-        resultPartTwo = "$row,$column"
+        resultPartTwo = Position(
+            it[lightToFind]!!.row + specCoordinates[1]!!.row - it[1]!!.row,
+            it[lightToFind]!!.column + specCoordinates[1]!!.column - it[1]!!.column
+        ).toString()
     }
 
     result.partOne = coordinateMap.firstNotNullOf { light -> light.takeIf { it.value == Position(centerIdx, centerIdx) } }.key.toString()

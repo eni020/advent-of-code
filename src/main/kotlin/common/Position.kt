@@ -2,6 +2,7 @@ package common
 
 import kotlin.math.abs
 import kotlin.math.sign
+import kotlin.math.sqrt
 
 data class Position(
     val row: Int,
@@ -56,6 +57,10 @@ data class Position(
         return Position(row - other.row, column - other.column)
     }
 
+    fun rotate180Degrees(): Position {
+        return Position(row * -1, column * -1)
+    }
+
     fun rotate90Degrees(): Position {
         val turnedDirection = getDirection().turnRight()
         return Position(turnedDirection.xAxis * abs(column), turnedDirection.yAxis * abs(row))
@@ -63,6 +68,10 @@ data class Position(
 
     fun getDirection(): Direction {
         return Direction.entries.find { it.xAxis == row.sign && it.yAxis == column.sign }!!
+    }
+
+    override fun toString(): String {
+        return "$row,$column"
     }
 
     private fun isSame(num1: Int, num2: Int): Boolean {
