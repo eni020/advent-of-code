@@ -1,20 +1,17 @@
 package year2023
 
 import aoc.AocResult
+import common.Direction
+import common.Tile
 
 fun day10(input: List<String>, additionalInput: List<String>): AocResult {
   val result = AocResult()
 
-  val mapOfTiles = mapOf(
-    '|' to Direction(up = true, down = true, left = false, right = false),
-    '-' to Direction(up = false, down = false, left = true, right = true),
-    'L' to Direction(up = true, down = false, left = false, right = true),
-    'J' to Direction(up = true, down = false, left = true, right = false),
-    '7' to Direction(up = false, down = true, left = true, right = false),
-    'F' to Direction(up = false, down = true, left = false, right = true),
-    '.' to Direction(up = false, down = false, left = false, right = false),
-    'S' to Direction(up = true, down = true, left = true, right = true)
-  )
+  val mapOfTiles = Tile.getMap() +
+          mapOf(
+            '.' to Direction(up = false, down = false, left = false, right = false),
+            'S' to Direction(up = true, down = true, left = true, right = true)
+          )
 
   val tiles: MutableList<MutableList<Direction>> = mutableListOf()
   var sRow = 0
@@ -124,6 +121,4 @@ private fun getNextTile(tiles: List<List<Direction>>, tile: Pair<Int, Int>, visi
     else -> tile
   }
 }
-
-class Direction(val up: Boolean, val down: Boolean, val left: Boolean, val right: Boolean)
 
