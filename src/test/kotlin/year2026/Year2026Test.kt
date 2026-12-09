@@ -66,10 +66,35 @@ class Year2026Test {
                 sharedSample = false
             ),
             DayTestCase(
+                day = 5,
+                expectedPartOne = "4268",
+                expectedPartTwo = "35332647",
+                solve = ::day5
+            ),
+            DayTestCase(
+                day = 6,
+                expectedPartOne = "6",
+                expectedPartTwo = "12,22",
+                solve = ::day6,
+                hasAdditionalInput = true
+            ),
+            DayTestCase(
+                day = 7,
+                expectedPartOne = "10185,13797",
+                expectedPartTwo = null,
+                solve = ::day7
+            ),
+            DayTestCase(
                 day = 8,
                 expectedPartOne = "dceacbed",
                 expectedPartTwo = "edebcaac",
                 solve = ::day8
+            ),
+            DayTestCase(
+                day = 9,
+                expectedPartOne = "1853455",
+                expectedPartTwo = "2663193",
+                solve = ::day9
             ),
         )
     }
