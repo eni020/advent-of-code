@@ -1,9 +1,7 @@
 package common
 
-import kotlin.math.sign
 
-
-enum class Direction(
+enum class CompassDirection(
     val xAxis: Int,
     val yAxis: Int
 ) {
@@ -21,7 +19,7 @@ enum class Direction(
                 && position.column + yAxis == otherPosition.column
     }
 
-    fun turnRight(): Direction {
+    fun turnRight(): CompassDirection {
         return when (this) {
             EAST -> SOUTH
             SOUTH -> WEST

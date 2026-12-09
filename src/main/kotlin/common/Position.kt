@@ -2,14 +2,13 @@ package common
 
 import kotlin.math.abs
 import kotlin.math.sign
-import kotlin.math.sqrt
 
 data class Position(
     val row: Int,
     val column: Int
 ) {
-    fun getNeighbourDirection(other: Position): Direction? {
-        return Direction.entries.find { it.isNeighbour(this, other) }
+    fun getNeighbourDirection(other: Position): CompassDirection? {
+        return CompassDirection.entries.find { it.isNeighbour(this, other) }
     }
 
     fun isNeighbour(other: Position, distance: Int = 1): Boolean {
@@ -66,8 +65,8 @@ data class Position(
         return Position(turnedDirection.xAxis * abs(column), turnedDirection.yAxis * abs(row))
     }
 
-    fun getDirection(): Direction {
-        return Direction.entries.find { it.xAxis == row.sign && it.yAxis == column.sign }!!
+    fun getDirection(): CompassDirection {
+        return CompassDirection.entries.find { it.xAxis == row.sign && it.yAxis == column.sign }!!
     }
 
     override fun toString(): String {

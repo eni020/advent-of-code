@@ -1,7 +1,7 @@
 package year2024
 
 import aoc.AocResult
-import common.Direction
+import common.CompassDirection
 import common.Position
 
 fun day4(input: List<String>, additionalInput: List<String>): AocResult {
@@ -28,7 +28,7 @@ fun day4(input: List<String>, additionalInput: List<String>): AocResult {
         val fullWords = wordSearches.filter { it.letter.isStartOrEnd() }
         resultPartOne += fullWords.size
         wordSearches.removeAll(fullWords)
-        wordSearches.removeIf { w -> w.position.row < rowNum || w.direction == Direction.EAST }
+        wordSearches.removeIf { w -> w.position.row < rowNum || w.compassDirection == CompassDirection.EAST }
         startLetters.removeIf { w -> w.position.row < rowNum }
 
         val fullXWords = xWordSearches.filter { x -> x.size == 5 }
@@ -56,9 +56,9 @@ private fun handleUndirectedWordSearches(
         return
     }
     undefinedDirectionWords.filter { w -> w.isNeighbourByLetter(letter) }.forEach { w ->
-        val direction: Direction? = w.position.getNeighbourDirection(position)
-        if (direction != null) {
-            words.add(WordSearch(direction, if (letter == XmasLetter.M) 1 else -1, position, letter))
+        val compassDirection: CompassDirection? = w.position.getNeighbourDirection(position)
+        if (compassDirection != null) {
+            words.add(WordSearch(compassDirection, if (letter == XmasLetter.M) 1 else -1, position, letter))
         }
     }
 }
@@ -71,7 +71,7 @@ private fun handleWordSearchesWithDirection(
     val foundWords: List<WordSearch> = wordSearches.filter { w -> w.isNeighbour(letter, position) }
     foundWords.forEach { w ->
         wordSearches.remove(w)
-        wordSearches.add(WordSearch(w.direction, w.letterOrder, position, letter))
+        wordSearches.add(WordSearch(w.compassDirection, w.letterOrder, position, letter))
     }
 }
 
@@ -111,14 +111,14 @@ open class WordSearchElement(
 }
 
 class WordSearch(
-    val direction: Direction,
+    val compassDirection: CompassDirection,
     val letterOrder: Int,
     override val position: Position,
     override val letter: XmasLetter
 ): WordSearchElement(position, letter) {
     fun isNeighbour(otherLetter: XmasLetter, otherPosition: Position): Boolean {
         return isNeighbourByLetter(otherLetter)
-                && (direction.isNeighbour(position, otherPosition))
+                && (compassDirection.isNeighbour(position, otherPosition))
     }
 
     override fun isNeighbourByLetter(otherLetter: XmasLetter): Boolean {

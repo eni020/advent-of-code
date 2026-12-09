@@ -1,7 +1,7 @@
 package year2024
 
 import aoc.AocResult
-import common.Direction
+import common.CompassDirection
 import common.Position
 
 fun day6(input: List<String>, additionalInput: List<String>): AocResult {
@@ -24,49 +24,49 @@ fun day6(input: List<String>, additionalInput: List<String>): AocResult {
         }
     }
 
-    val stepsWithDirection: MutableList<Pair<Position, Direction>> = mutableListOf(guardStartPosition!! to Direction.NORTH)
+    val stepsWithCompassDirection: MutableList<Pair<Position, CompassDirection>> = mutableListOf(guardStartPosition!! to CompassDirection.NORTH)
     val maxPos = Position(rowNum, maxColumn)
-    isGuardStuck(stepsWithDirection, maxPos, obstructions)
+    isGuardStuck(stepsWithCompassDirection, maxPos, obstructions)
     val asd: MutableSet<Position> = mutableSetOf()
-    stepsWithDirection.forEach { step ->
-        if (step.first != stepsWithDirection.first().first) {
+    stepsWithCompassDirection.forEach { step ->
+        if (step.first != stepsWithCompassDirection.first().first) {
             val obs = obstructions.toMutableList()
             obs.add(step.first)
-            if (isGuardStuck(mutableListOf(guardStartPosition to Direction.NORTH), maxPos, obs)) {
+            if (isGuardStuck(mutableListOf(guardStartPosition to CompassDirection.NORTH), maxPos, obs)) {
                 asd.add(step.first)
             }
         }
     }
 
-    result.partOne = stepsWithDirection.map { it.first }.distinct().size.toString()
+    result.partOne = stepsWithCompassDirection.map { it.first }.distinct().size.toString()
     result.partTwo = asd.size.toString()
 
     return result
 }
 
 private fun isGuardStuck(
-    stepsWithDirection: MutableList<Pair<Position, Direction>>,
+    stepsWithCompassDirection: MutableList<Pair<Position, CompassDirection>>,
     maxPos: Position,
     obstructions: List<Position>
 ): Boolean {
-    var direction = stepsWithDirection.last().second
+    var direction = stepsWithCompassDirection.last().second
     val maxRow = maxPos.row
     val maxColumn = maxPos.column
-    var r = stepsWithDirection.last().first.row + direction.xAxis
+    var r = stepsWithCompassDirection.last().first.row + direction.xAxis
     while (r in 0..maxRow) {
-        var c = stepsWithDirection.last().first.column + direction.yAxis
+        var c = stepsWithCompassDirection.last().first.column + direction.yAxis
         while (c in 0..maxColumn) {
             if (obstructions.contains(Position(r, c))) {
                 r -= direction.xAxis
                 c -= direction.yAxis
                 direction = direction.turnRight()
-                stepsWithDirection.removeLast()
+                stepsWithCompassDirection.removeLast()
             }
             val element = Pair(Position(r, c), direction)
-            if (stepsWithDirection.contains(element)) {
+            if (stepsWithCompassDirection.contains(element)) {
                 return true
             }
-            stepsWithDirection.add(element)
+            stepsWithCompassDirection.add(element)
 
             if (direction.yAxis == 0) {
                 break
